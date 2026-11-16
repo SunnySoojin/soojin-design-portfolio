@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Packing for your Nunavik Expedition — infographic</title>
+<meta name="viewport" content="width=1300">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F5F7;
+    --ink:#1B2430;
+    --navy:#1F3A5F;
+    --ice:#3E9BBF;
+    --ice-deep:#2B7FA3;
+    --moss:#7F8E36;
+    --berry:#C0392B;
+    --cloud:#E58A2E;
+    --white:#FFFFFF;
+    --muted:#5B6672;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#DDE3E8}
+  body{font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+
+  .poster{
+    position:relative;width:1300px;height:1950px;margin:0 auto;
+    background:var(--paper);overflow:hidden;
+  }
+
+  /* ---- parka-trim border (geometric stitch) ---- */
+  .trim{position:absolute;background-color:var(--paper)}
+  .trim-h{left:0;right:0;height:26px;
+    background-image:
+      repeating-linear-gradient(90deg,var(--navy) 0 4px,transparent 4px 12px),
+      repeating-linear-gradient(90deg,transparent 0 6px,var(--navy) 6px 10px,transparent 10px 12px);
+    background-size:12px 10px,12px 8px;
+    background-position:0 0,0 18px;
+    background-repeat:repeat-x;
+  }
+  .trim-h.top{top:8px}.trim-h.bottom{bottom:8px;transform:scaleY(-1)}
+  .trim-v{top:0;bottom:0;width:26px;
+    background-image:
+      repeating-linear-gradient(0deg,var(--navy) 0 4px,transparent 4px 12px),
+      repeating-linear-gradient(0deg,transparent 0 6px,var(--navy) 6px 10px,transparent 10px 12px);
+    background-size:10px 12px,8px 12px;
+    background-position:0 0,18px 0;
+    background-repeat:repeat-y;
+  }
+  .trim-v.left{left:8px}.trim-v.right{right:8px;transform:scaleX(-1)}
+  .trim-line{position:absolute;border:2px solid var(--navy);inset:38px;pointer-events:none;opacity:.9}
+
+  .inner{position:absolute;inset:48px 56px 44px 56px}
+
+  /* ---- header ---- */
+  h1{
+    font-family:"Zilla Slab",Georgia,serif;font-weight:700;color:var(--berry);
+    font-size:64px;line-height:1.02;letter-spacing:-.5px;margin-top:10px;
+  }
+  h1 .sub{display:block;font-size:30px;color:var(--navy);font-weight:600;letter-spacing:.4px;margin-top:6px}
+  .lede{font-size:21.5px;line-height:1.36;margin-top:12px;max-width:1180px;color:var(--ink)}
+  .lede b{font-weight:700}
+
+  /* ---- hero band ---- */
+  .hero{position:relative;margin-top:20px;height:340px}
+  .card{
+    position:absolute;border-radius:14px;padding:30px 30px 28px;color:var(--white);
+  }
+  .card h2{font-family:"Zilla Slab",serif;font-weight:700;font-size:30px;line-height:1.05;margin-bottom:12px}
+  .card p{font-size:17.5px;line-height:1.32;margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .card.layer{left:0;top:0;width:470px;height:340px;background:var(--ice);overflow:hidden}
+  .card.layer::before{ /* subtle wave motif */
+    content:"";position:absolute;inset:-40px -60px auto auto;width:300px;height:300px;border-radius:50%;
+    border:38px solid rgba(255,255,255,.10);
+  }
+  .card.layer::after{
+    content:"";position:absolute;left:-90px;bottom:-130px;width:260px;height:260px;border-radius:50%;
+    border:30px solid rgba(255,255,255,.08);
+  }
+  .card.layer *{position:relative}
+
+  .fig{position:absolute}
+  .fig svg{display:block}
+
+  .card.avoid{right:0;top:0;width:300px;height:340px;background:#171B20;text-align:center;padding-top:140px}
+  .card.avoid h2{font-size:30px}
+  .card.avoid p{font-size:17.5px}
+  .avoid-shirt{position:absolute;left:0;right:0;top:0;height:140px;overflow:hidden}
+
+  /* ---- bubbles ---- */
+  .bubble{position:absolute;border-radius:50%;color:var(--white);text-align:center;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 30px}
+  .bubble::before{ /* stitched ring */
+    content:"";position:absolute;inset:-12px;border-radius:50%;
+    border:9px dotted currentColor;opacity:.95;
+  }
+  .bubble h3{font-family:"Zilla Slab",serif;font-weight:700;font-size:28px;line-height:1.02;margin-bottom:8px;color:var(--white)}
+  .bubble p{font-size:16px;line-height:1.28;font-weight:600;color:var(--white)}
+  .bubble.ice{background:var(--ice);color:var(--ice)}
+  .bubble.moss{background:var(--moss);color:var(--moss)}
+  .bubble.berry{background:var(--berry);color:var(--berry)}
+  .bubble.cloud{background:var(--cloud);color:var(--cloud)}
+  .bubble.navy{background:var(--navy);color:var(--navy)}
+
+  .cluster{position:relative;height:716px;margin-top:16px}
+
+  /* ---- checklist ---- */
+  .checklist{
+    position:relative;margin-top:12px;background:var(--white);border-radius:16px;
+    padding:26px 44px 22px;min-height:280px;
+  }
+  .checklist h2{font-family:"Zilla Slab",serif;font-weight:700;font-size:34px;color:var(--berry);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1.12fr 1.02fr 1fr .98fr;gap:26px;position:relative;z-index:1}
+  .cols h4{font-family:"Zilla Slab",serif;font-weight:600;font-size:23px;color:var(--ice-deep);margin:0 0 8px}
+  .cols h4 + ul{margin-bottom:22px}
+  .cols ul{list-style:none}
+  .cols li{position:relative;padding-left:28px;font-size:16.5px;line-height:1.28;color:var(--ink);margin-bottom:5px}
+  .cols li::before{
+    content:"";position:absolute;left:2px;top:5px;width:12px;height:12px;border-radius:50%;
+    border:2.5px solid var(--berry);
+  }
+  .cols li small{display:block;color:var(--muted);font-size:14px;line-height:1.22;margin-top:1px}
+  .caribou{position:absolute;right:26px;bottom:-4px;width:176px;opacity:.95;z-index:0}
+
+  /* ---- footer ---- */
+  .footer{display:grid;grid-template-columns:1fr 1fr 340px;gap:26px;align-items:center;margin-top:14px}
+  .footer p{font-size:16.5px;line-height:1.36}
+  .footer p a,.footer p b{color:var(--berry);font-weight:700;text-decoration:none}
+  .footer .col{border-left:2px solid #B9C2CB;padding-left:22px}
+  .footer .col:first-child{border-left:0;padding-left:0}
+  .wordmark{text-align:right;line-height:1}
+  .wordmark .eyebrow{font-family:"Zilla Slab",serif;font-weight:700;font-size:20px;letter-spacing:4px;color:var(--navy)}
+  .wordmark .name{font-family:"Zilla Slab",serif;font-weight:700;font-size:48px;letter-spacing:-1px;color:var(--navy);margin-top:2px}
+  .wordmark .name span{color:var(--berry)}
+  .wordmark .syl{font-size:22px;color:var(--navy);letter-spacing:3px;margin-top:4px;font-family:"Noto Sans Canadian Aboriginal","Euphemia UCAS","Gadugi",sans-serif}
+  .wordmark .tag{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.25}
+  .credit{font-size:13px;color:var(--muted);margin-top:8px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="trim trim-h top"></div>
+  <div class="trim trim-h bottom"></div>
+  <div class="trim trim-v left"></div>
+  <div class="trim trim-v right"></div>
+  <div class="trim-line"></div>
+
+  <div class="inner">
+    <h1>Packing for your Nunavik Expedition
+      <span class="sub">Québec’s Arctic · ᓄᓇᕕᒃ</span>
+    </h1>
+    <p class="lede">You’ve done your research, you’re counting down the days; you’re ready to head north of the 55th parallel! Pack the essentials with tips drawn from <b>Nunavik Parks</b> outfitters and Arctic expedition crews — and take away a tip or two for the tundra.</p>
+
+    <!-- ===== HERO BAND ===== -->
+    <div class="hero">
+      <div class="card layer">
+        <h2>The Most Important Layer</h2>
+        <p>Wind and waterproof outer layers are best. Nunavik summers sit between 5 °C and 15 °C, and the wind off Ungava Bay and Hudson Strait makes it feel colder. Expedition ships supply a shell jacket; on land-based park trips, bring your own.</p>
+        <p>Thermal underwear is crucial to the “layering process.” Merino wool or synthetics — polyester, spandex, nylon — wick moisture and hold heat when wet, which cotton never will.</p>
+      </div>
+
+      <!-- sweater illustration -->
+      <div class="fig" style="left:508px;top:6px">
+        <svg width="300" height="330" viewBox="0 0 300 330" style="transform:scale(.96);transform-origin:top" aria-label="Folded knit sweater">
+          <defs>
+            <pattern id="knit" width="18" height="22" patternUnits="userSpaceOnUse">
+              <path d="M0 11 Q4.5 0 9 11 T18 11" fill="none" stroke="#C7CCD3" stroke-width="3"/>
+              <path d="M0 22 Q4.5 11 9 22 T18 22" fill="none" stroke="#C7CCD3" stroke-width="3"/>
+            </pattern>
+          </defs>
+          <rect x="20" y="40" width="260" height="280" rx="18" fill="#DEE2E7"/>
+          <rect x="20" y="40" width="260" height="280" rx="18" fill="url(#knit)"/>
+          <path d="M20 90 L20 58 Q20 40 38 40 L262 40 Q280 40 280 58 L280 90 L230 75 L70 75 Z" fill="#CDD2D9"/>
+          <!-- collar -->
+          <path d="M92 40 L150 112 L208 40 Z" fill="#8FA3B8"/>
+          <path d="M104 40 L150 96 L196 40 Z" fill="#B9C9D8"/>
+          <rect x="146" y="96" width="8" height="8" rx="4" fill="#3E5A78"/>
+          <!-- placket + buttons -->
+          <rect x="142" y="100" width="16" height="150" rx="6" fill="#C9CFD6"/>
+          <circle cx="150" cy="128" r="6" fill="#5E7390"/>
+          <circle cx="150" cy="166" r="6" fill="#5E7390"/>
+          <circle cx="150" cy="204" r="6" fill="#5E7390"/>
+          <!-- ribbing at hem -->
+          <rect x="20" y="296" width="260" height="24" rx="12" fill="#CDD2D9"/>
+          <!-- fold shadow -->
+          <rect x="20" y="40" width="260" height="280" rx="18" fill="url(#g0)" opacity=".06"/>
+        </svg>
+      </div>
+
+      <div class="card avoid">
+        <div class="avoid-shirt">
+          <svg width="300" height="140" viewBox="0 0 300 140">
+            <path d="M40 140 L40 50 Q40 30 60 30 L110 30 Q130 58 150 58 Q170 58 190 30 L240 30 Q260 30 260 50 L260 140 Z" fill="#101316"/>
+            <path d="M110 30 Q130 58 150 58 Q170 58 190 30 Q170 42 150 42 Q130 42 110 30 Z" fill="#F1F3F5"/>
+          </svg>
+        </div>
+        <h2>Fabrics to Avoid</h2>
+        <p>Cotton is absorbent and not quick-drying. Silk does not retain enough heat. Jeans may be comfortable, but won’t keep you warm — or dry — on a wet tundra.</p>
+      </div>
+    </div>
+
+    <!-- ===== CLUSTER ===== -->
+    <div class="cluster">
+
+      <!-- boots -->
+      <div class="fig" style="left:0;top:0">
+        <svg width="330" height="250" viewBox="0 0 330 250" aria-label="Pair of hiking boots">
+          <g>
+            <path d="M40 220 L40 95 Q40 60 75 60 L120 60 L120 150 L185 170 Q215 180 215 205 L215 220 Z" fill="#B57B3A"/>
+            <path d="M40 220 L40 232 Q40 244 52 244 L205 244 Q217 244 217 232 L217 220 Z" fill="#2C2A28"/>
+            <path d="M120 60 L120 150 L185 170 Q215 180 215 205 L215 220 L160 220 L160 150 Z" fill="#9E6830" opacity=".5"/>
+            <rect x="52" y="60" width="68" height="22" rx="8" fill="#F3EDE3"/>
+            <rect x="52" y="60" width="68" height="22" rx="8" fill="none" stroke="#2C2A28" stroke-width="3"/>
+            <g stroke="#FFF" stroke-width="4" stroke-linecap="round">
+              <path d="M62 100 L112 112"/><path d="M62 112 L112 100"/>
+              <path d="M62 128 L112 140"/><path d="M62 140 L112 128"/>
+              <path d="M62 156 L112 168"/><path d="M62 168 L112 156"/>
+            </g>
+          </g>
+          <g transform="translate(130 0)">
+            <path d="M40 220 L40 95 Q40 60 75 60 L120 60 L120 150 L185 170 Q215 180 215 205 L215 220 Z" fill="#B57B3A"/>
+            <path d="M40 220 L40 232 Q40 244 52 244 L205 244 Q217 244 217 232 L217 220 Z" fill="#2C2A28"/>
+            <path d="M120 60 L120 150 L185 170 Q215 180 215 205 L215 220 L160 220 L160 150 Z" fill="#9E6830" opacity=".5"/>
+            <rect x="52" y="60" width="68" height="22" rx="8" fill="#F3EDE3"/>
+            <rect x="52" y="60" width="68" height="22" rx="8" fill="none" stroke="#2C2A28" stroke-width="3"/>
+            <g stroke="#FFF" stroke-width="4" stroke-linecap="round">
+              <path d="M62 100 L112 112"/><path d="M62 112 L112 100"/>
+              <path d="M62 128 L112 140"/><path d="M62 140 L112 128"/>
+              <path d="M62 156 L112 168"/><path d="M62 168 L112 156"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- wool socks -->
+      <div class="fig" style="left:330px;top:4px">
+        <svg width="150" height="250" viewBox="0 0 150 250" aria-label="Wool socks">
+          <path d="M40 10 L110 10 L110 150 Q110 185 80 200 L45 218 Q18 230 10 205 Q6 185 26 172 L40 160 Z" fill="#A79B86"/>
+          <path d="M40 10 L110 10 L110 150 Q110 185 80 200 L45 218 Q18 230 10 205 Q6 185 26 172 L40 160 Z" fill="none" stroke="#8B7F6B" stroke-width="3" stroke-dasharray="2 6"/>
+          <rect x="40" y="10" width="70" height="34" fill="#8F826D"/>
+          <path d="M40 160 L110 150 Q110 185 80 200 L45 218 Q18 230 10 205 Q6 185 26 172 Z" fill="#7B6F5C" opacity=".55"/>
+          <g transform="translate(26 22)">
+            <path d="M40 10 L110 10 L110 150 Q110 185 80 200 L45 218 Q18 230 10 205 Q6 185 26 172 L40 160 Z" fill="#B8AC97"/>
+            <rect x="40" y="10" width="70" height="34" fill="#9C8F7A"/>
+            <path d="M40 160 L110 150 Q110 185 80 200 L45 218 Q18 230 10 205 Q6 185 26 172 Z" fill="#8F826D" opacity=".55"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- flannel shirt -->
+      <div class="fig" style="left:492px;top:0">
+        <svg width="330" height="250" viewBox="0 0 330 250" aria-label="Folded plaid flannel shirt">
+          <defs>
+            <pattern id="plaid" width="60" height="60" patternUnits="userSpaceOnUse">
+              <rect width="60" height="60" fill="#3F5D3A"/>
+              <rect x="0" y="0" width="30" height="30" fill="#2B2F2A"/>
+              <rect x="30" y="30" width="30" height="30" fill="#2B2F2A"/>
+              <rect x="26" y="0" width="8" height="60" fill="#56794E" opacity=".7"/>
+              <rect x="0" y="26" width="60" height="8" fill="#56794E" opacity=".7"/>
+            </pattern>
+          </defs>
+          <rect x="20" y="30" width="290" height="210" rx="14" fill="url(#plaid)"/>
+          <path d="M110 30 L165 96 L220 30 Z" fill="#E8DDC8"/>
+          <path d="M20 44 Q20 30 34 30 L120 30 L165 86 L210 30 L296 30 Q310 30 310 44 L310 56 L230 46 L165 110 L100 46 L20 56 Z" fill="#273227" opacity=".35"/>
+          <g fill="#D9C9A5">
+            <circle cx="165" cy="116" r="5"/><circle cx="165" cy="150" r="5"/><circle cx="165" cy="184" r="5"/><circle cx="165" cy="218" r="5"/>
+          </g>
+          <rect x="52" y="120" width="44" height="34" rx="5" fill="#2B2F2A" stroke="#D9C9A5" stroke-width="2"/>
+          <rect x="236" y="120" width="44" height="34" rx="5" fill="#2B2F2A" stroke="#D9C9A5" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="bubble ice" style="left:880px;top:10px;width:256px;height:256px">
+        <h3>Merino &amp; synthetics</h3>
+        <p>Often found in active wear, synthetic fabrics wick away moisture, dry quickly, and are great for layering. Merino does the same — and stays fresh for days.</p>
+      </div>
+
+      <div class="bubble moss" style="left:-4px;top:236px;width:262px;height:262px">
+        <h3>Boots made for walking</h3>
+        <p>Find a pair that are waterproof and supportive — the tundra is rocky and boggy. Expedition ships supply rubber boots for wet landings; park outfitters often don’t.</p>
+      </div>
+
+      <!-- toque -->
+      <div class="fig" style="left:300px;top:246px">
+        <svg width="190" height="220" viewBox="0 0 190 220" style="transform:scale(.92);transform-origin:top" aria-label="Pom-pom toque">
+          <circle cx="36" cy="38" r="26" fill="#F3EDE3"/>
+          <path d="M40 60 Q50 20 100 24 Q160 32 164 130 L164 170 L34 180 Z" fill="#C0392B"/>
+          <path d="M40 60 Q50 20 100 24 Q160 32 164 130 L164 170 L34 180 Z" fill="none" stroke="#1F3A5F" stroke-width="10" stroke-dasharray="14 14" stroke-dashoffset="4" opacity=".9"/>
+          <path d="M26 150 Q60 140 164 150 L166 190 Q110 206 24 196 Z" fill="#1F3A5F"/>
+          <path d="M26 150 Q60 140 164 150 L166 190 Q110 206 24 196 Z" fill="none" stroke="#2C4F7C" stroke-width="2" stroke-dasharray="3 6"/>
+        </svg>
+      </div>
+
+      <!-- mitten (rolled) -->
+      <div class="fig" style="left:520px;top:252px">
+        <svg width="140" height="110" viewBox="0 0 140 110" aria-label="Rolled wool mittens">
+          <ellipse cx="70" cy="60" rx="58" ry="40" fill="#1F3A5F"/>
+          <path d="M18 60 Q70 30 122 60 Q70 86 18 60Z" fill="#C0392B"/>
+          <path d="M28 64 Q70 44 112 64" fill="none" stroke="#F3EDE3" stroke-width="5"/>
+          <circle cx="40" cy="30" r="10" fill="#C0392B"/>
+        </svg>
+      </div>
+
+      <div class="bubble berry" style="left:690px;top:256px;width:246px;height:246px">
+        <h3>Get the best view</h3>
+        <p>Akpatok Island shelters a fifth of Canada’s thick-billed murres; belugas and caribou share the coast. Pack 8×42 binoculars — few Nunavik outfitters lend them.</p>
+      </div>
+
+      <!-- sunscreen -->
+      <div class="fig" style="left:966px;top:286px">
+        <svg width="150" height="210" viewBox="0 0 150 210" style="transform:scale(.85);transform-origin:top" aria-label="Sunscreen bottle">
+          <rect x="62" y="6" width="26" height="30" rx="5" fill="#C0392B"/>
+          <rect x="54" y="28" width="42" height="22" rx="6" fill="#D9442F"/>
+          <path d="M40 60 Q40 46 54 46 L96 46 Q110 46 110 60 L110 186 Q110 204 92 204 L58 204 Q40 204 40 186 Z" fill="#E58A2E"/>
+          <text x="75" y="105" text-anchor="middle" font-family="Zilla Slab,serif" font-weight="700" font-size="26" fill="#FFF">SUN</text>
+          <text x="75" y="130" text-anchor="middle" font-family="Zilla Slab,serif" font-weight="700" font-size="17" fill="#FFF">SCREEN</text>
+          <circle cx="75" cy="160" r="18" fill="#FFF"/>
+          <text x="75" y="166" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="16" fill="#E58A2E">30</text>
+        </svg>
+      </div>
+
+      <!-- camera -->
+      <div class="fig" style="left:0;top:468px">
+        <svg width="250" height="240" viewBox="0 0 250 240" aria-label="DSLR camera">
+          <rect x="70" y="86" width="140" height="22" rx="6" fill="#2A2D31"/>
+          <rect x="22" y="104" width="206" height="118" rx="16" fill="#1E2124"/>
+          <rect x="34" y="118" width="60" height="44" rx="6" fill="#3C4146"/>
+          <rect x="40" y="124" width="48" height="32" rx="4" fill="#8FB9A5" opacity=".8"/>
+          <circle cx="160" cy="164" r="46" fill="#0E1012"/>
+          <circle cx="160" cy="164" r="36" fill="#23272B"/>
+          <circle cx="160" cy="164" r="24" fill="#111418"/>
+          <circle cx="160" cy="164" r="12" fill="#2E5A7A"/>
+          <circle cx="152" cy="156" r="4" fill="#9FD3F0" opacity=".8"/>
+          <rect x="180" y="92" width="18" height="10" rx="3" fill="#C0392B"/>
+          <circle cx="56" cy="92" r="8" fill="#2A2D31"/>
+        </svg>
+      </div>
+
+      <div class="bubble navy" style="left:258px;top:452px;width:262px;height:262px">
+        <h3>Light on the plane</h3>
+        <p>Air Inuit flights via Kuujjuaq or Puvirnituq have strict baggage limits. Pack a soft duffel, and wear thin liner gloves under mitts to work your camera.</p>
+      </div>
+
+      <!-- binoculars -->
+      <div class="fig" style="left:556px;top:444px">
+        <svg width="180" height="150" viewBox="0 0 180 150" aria-label="Binoculars">
+          <rect x="14" y="40" width="64" height="100" rx="18" fill="#2A2D31"/>
+          <rect x="102" y="40" width="64" height="100" rx="18" fill="#2A2D31"/>
+          <rect x="22" y="20" width="48" height="40" rx="12" fill="#3B3F44"/>
+          <rect x="110" y="20" width="48" height="40" rx="12" fill="#3B3F44"/>
+          <rect x="70" y="60" width="40" height="30" rx="8" fill="#1A1C1F"/>
+          <circle cx="90" cy="75" r="8" fill="#55595E"/>
+          <ellipse cx="46" cy="138" rx="28" ry="8" fill="#101214"/>
+          <ellipse cx="134" cy="138" rx="28" ry="8" fill="#101214"/>
+        </svg>
+      </div>
+
+      <!-- bug jacket (mesh hood) -->
+      <div class="fig" style="left:756px;top:486px">
+        <svg width="150" height="170" viewBox="0 0 150 170" style="transform:scale(.9);transform-origin:top" aria-label="Mesh bug jacket">
+          <defs>
+            <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M0 0 L6 6 M6 0 L0 6" stroke="#2F3B2F" stroke-width=".8" opacity=".6"/>
+            </pattern>
+          </defs>
+          <path d="M40 160 L40 70 Q40 20 75 16 Q110 20 110 70 L110 160 Z" fill="#8FAE7A"/>
+          <path d="M52 150 L52 72 Q52 34 75 30 Q98 34 98 72 L98 150 Z" fill="#DCE6D2"/>
+          <path d="M52 150 L52 72 Q52 34 75 30 Q98 34 98 72 L98 150 Z" fill="url(#mesh)"/>
+          <path d="M40 160 L110 160 L118 168 L32 168 Z" fill="#6F8E5E"/>
+          <circle cx="75" cy="62" r="4" fill="#2F3B2F" opacity=".5"/>
+        </svg>
+      </div>
+
+      <!-- gloves -->
+      <div class="fig" style="left:556px;top:588px">
+        <svg width="230" height="140" viewBox="0 0 230 140" aria-label="Waterproof gloves">
+          <g fill="#111315">
+            <path d="M30 130 L30 60 Q30 44 46 44 L52 44 L52 18 Q52 6 62 6 Q72 6 72 18 L72 40 L74 14 Q74 2 84 2 Q94 2 94 14 L94 40 L98 22 Q100 10 110 12 Q120 14 118 26 L112 56 Q118 50 126 56 Q132 62 126 70 L108 96 L108 130 Z"/>
+            <path d="M200 130 L200 60 Q200 44 184 44 L178 44 L178 18 Q178 6 168 6 Q158 6 158 18 L158 40 L156 14 Q156 2 146 2 Q136 2 136 14 L136 40 L132 22 Q130 10 120 12 Q110 14 112 26 L118 56 Q112 50 104 56 Q98 62 104 70 L122 96 L122 130 Z"/>
+          </g>
+          <g fill="#2E3237" opacity=".7">
+            <circle cx="52" cy="90" r="3"/><circle cx="66" cy="84" r="3"/><circle cx="80" cy="80" r="3"/><circle cx="94" cy="88" r="3"/>
+            <circle cx="60" cy="104" r="3"/><circle cx="74" cy="98" r="3"/><circle cx="88" cy="102" r="3"/>
+            <circle cx="178" cy="90" r="3"/><circle cx="164" cy="84" r="3"/><circle cx="150" cy="80" r="3"/><circle cx="136" cy="88" r="3"/>
+            <circle cx="170" cy="104" r="3"/><circle cx="156" cy="98" r="3"/><circle cx="142" cy="102" r="3"/>
+          </g>
+          <rect x="30" y="118" width="78" height="14" fill="#2A2D31"/>
+          <rect x="122" y="118" width="78" height="14" fill="#2A2D31"/>
+        </svg>
+      </div>
+
+      <!-- sunglasses -->
+      <div class="fig" style="left:780px;top:640px">
+        <svg width="150" height="60" viewBox="0 0 150 60" aria-label="Polarized sunglasses">
+          <path d="M6 14 L144 14" stroke="#111315" stroke-width="6" stroke-linecap="round"/>
+          <path d="M12 14 Q12 50 40 50 Q66 50 68 22 L68 14 Z" fill="#1E3A2F"/>
+          <path d="M138 14 Q138 50 110 50 Q84 50 82 22 L82 14 Z" fill="#1E3A2F"/>
+          <path d="M68 20 Q75 14 82 20" stroke="#111315" stroke-width="4" fill="none"/>
+          <path d="M18 20 Q22 40 38 44" stroke="#6FA38A" stroke-width="3" fill="none" opacity=".6"/>
+        </svg>
+      </div>
+
+      <div class="bubble cloud" style="left:916px;top:466px;width:250px;height:250px">
+        <h3>Beat the bugs</h3>
+        <p>June to August brings blackflies, mosquitoes and no-see-ums inland. Pack a bug jacket with no-see-um mesh, DEET repellent and light-coloured long sleeves.</p>
+      </div>
+
+      <!-- small pill card near sun -->
+      <div class="fig" style="left:1112px;top:284px">
+        <svg width="80" height="130" viewBox="0 0 80 130" aria-label="Lip balm and pills">
+          <rect x="22" y="10" width="36" height="110" rx="10" fill="#E6E9EC"/>
+          <g fill="#FFF" stroke="#C7CCD3" stroke-width="2">
+            <circle cx="40" cy="34" r="8"/><circle cx="40" cy="60" r="8"/><circle cx="40" cy="86" r="8"/>
+          </g>
+          <rect x="22" y="10" width="36" height="110" rx="10" fill="none" stroke="#C7CCD3" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===== CHECKLIST ===== -->
+    <section class="checklist">
+      <h2>Packing Checklist</h2>
+      <div class="cols">
+        <div>
+          <h4>Essentials:</h4>
+          <ul>
+            <li>Long underwear <small>(1 complete set, merino or synthetic)</small></li>
+            <li>Lightweight, quick-dry pants (3 pairs)</li>
+            <li>Long-sleeved shirts (4)</li>
+            <li>Fleece or light sweaters (2)</li>
+            <li>Insulated jacket <small>(down or synthetic — even in July)</small></li>
+            <li>Waterproof rain jacket &amp; pants</li>
+            <li>Wool socks (5 pairs)</li>
+            <li>Waterproof gloves + liner gloves</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Medication to bring:</h4>
+          <ul>
+            <li>Personal prescriptions <small>(village pharmacies are limited)</small></li>
+            <li>Motion sickness medication <small>(ship and small-boat days)</small></li>
+            <li>Acetaminophen, ibuprofen</li>
+            <li>DEET insect repellent &amp; after-bite</li>
+            <li>Blister care &amp; hand sanitizer</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Accessories:</h4>
+          <ul>
+            <li>Polarized sunglasses with lanyard</li>
+            <li>30+ SPF sunscreen, lip balm, sunhat</li>
+            <li>Wool toque / beanie</li>
+            <li>Bug jacket <small>(no-see-um mesh)</small></li>
+            <li>Dry bag, phone pouch &amp; 30 L day pack</li>
+            <li>Binoculars, thermos, water bottle</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Electronics:</h4>
+          <ul>
+            <li>Power bank <small>(no outlets on the land)</small></li>
+            <li>Spare camera batteries &amp; cards</li>
+            <li>Headlamp <small>(dark returns by late August)</small></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- geometric caribou -->
+      <svg class="caribou" viewBox="0 0 400 300" aria-label="Geometric caribou illustration">
+        <g fill="none" stroke="#BFDDEB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M118 108 C104 78 96 54 108 24"/>
+          <path d="M104 72 C90 66 82 54 80 40"/>
+          <path d="M108 44 C96 40 90 30 92 18"/>
+          <path d="M112 90 C124 78 128 62 124 44"/>
+          <path d="M140 106 C132 76 134 52 150 26"/>
+          <path d="M138 66 C150 60 160 50 164 36"/>
+          <path d="M146 44 C156 42 164 34 168 22"/>
+        </g>
+        <g fill="#BFDDEB">
+          <!-- head -->
+          <path d="M96 112 L150 106 L176 120 L184 134 L170 140 L144 134 L140 152 L116 156 L92 146 L84 130 Z"/>
+          <!-- neck + body -->
+          <path d="M140 134 L170 140 L212 150 L300 148 L356 160 L378 186 L370 214 L344 228 L300 232 L244 230 L190 230 L150 226 L124 206 L116 160 L140 152 Z"/>
+          <!-- legs -->
+          <path d="M134 212 L156 216 L148 292 L130 292 Z"/>
+          <path d="M160 214 L184 218 L178 292 L160 292 Z"/>
+          <path d="M310 218 L334 214 L346 292 L328 292 Z"/>
+          <path d="M340 206 L362 200 L376 292 L358 292 Z"/>
+          <!-- tail -->
+          <path d="M370 170 L390 158 L392 182 L380 196 Z"/>
+        </g>
+        <g fill="#F2F5F7">
+          <circle cx="112" cy="124" r="5"/>
+          <path d="M150 176 Q200 162 250 176 Q200 190 150 176 Z"/>
+          <path d="M260 186 Q300 174 340 188 Q300 200 260 186 Z"/>
+          <path d="M160 200 Q210 190 260 204 Q210 214 160 200 Z"/>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+      <div class="col">
+        <p>Discover the four Nunavik parks — Pingualuit, Kuururjuaq, Tursujuq and Ulittaniujalik — plus packages departing Montréal at <b>NunavikParks.ca</b></p>
+      </div>
+      <div class="col">
+        <p>Plan the rest of your trip, from Kuujjuaq to Salluit, with the Nunavik Tourism Association at <b>Nunavik-Tourism.com</b></p>
+      </div>
+      <div class="wordmark">
+        <div class="eyebrow">EXPLORE</div>
+        <div class="name">NU<span>NAVIK</span></div>
+        <div class="syl">ᓄᓇᕕᒃ · Québec</div>
+        <div class="tag">Unofficial design study — not affiliated with Nunavik Tourism<br>or Nunavik Parks · Illustrations are original vector artwork</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
