@@ -9,12 +9,13 @@ Nunavik Tourism·Nunavik Parks와 무관한 비공식 작업이며, 로고·사�
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 원본 소스 (HTML/CSS + 인라인 SVG, 1300 × 1950 px) |
-| `nunavik-packing-infographic.png` | 1× 렌더 (1300 × 1950) |
-| `nunavik-packing-infographic@2x.png` | 2× 렌더 (2600 × 3900, 인쇄·포트폴리오용) |
+| `index.html` | 영어판 소스 (HTML/CSS + 인라인 SVG, 1300 × 1950 px) |
+| `index.ko.html` | 한국어판 소스 (Noto Sans KR · Noto Serif KR) |
+| `nunavik-packing-infographic.png` / `@2x.png` | 영어판 렌더 (1300 × 1950 / 2600 × 3900) |
+| `nunavik-packing-infographic-ko.png` / `-ko@2x.png` | 한국어판 렌더 (1300 × 1950 / 2600 × 3900) |
 
 다시 렌더링하려면 Playwright로 `#poster` 요소를 스크린샷하면 됩니다. 폰트는 Google Fonts
-(Zilla Slab, Source Sans 3)를 불러오므로 네트워크가 필요합니다.
+(Zilla Slab, Source Sans 3, Noto Sans KR, Noto Serif KR)를 불러오므로 네트워크가 필요합니다.
 
 ## 원본 대비 바뀐 내용
 
@@ -34,7 +35,7 @@ Nunavik Tourism·Nunavik Parks와 무관한 비공식 작업이며, 로고·사�
 ## 비주얼 시스템
 
 - **팔레트**: 종이 `#F2F5F7` · 네이비 `#1F3A5F` · 아이스 블루 `#3E9BBF` · 이끼 `#7F8E36` · 베리 레드 `#C0392B` · 클라우드베리 오렌지 `#E58A2E`
-- **서체**: 제목 Zilla Slab(슬랩 세리프) · 본문 Source Sans 3
+- **서체**: 영어판 — 제목 Zilla Slab(슬랩 세리프) · 본문 Source Sans 3 / 한국어판 — 제목 Noto Serif KR · 본문 Noto Sans KR (라틴 문자는 Zilla Slab 유지)
 - **테두리**: 원본의 바느질 스티치 패턴을 파카 트림 느낌의 기하학 패턴으로 치환
 - **버블**: 원형 배경 + 점선 링으로 원본의 스티치 원형을 재해석
 
