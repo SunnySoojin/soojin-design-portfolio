@@ -997,6 +997,55 @@
       "name": "Poster 06",
       "w": 284,
       "h": 505
+    },
+    "nunavik-packing-infographic/cover": {
+      "node": "",
+      "frame": "HTML render — design/nunavik-packing-infographic (not in Figma)",
+      "name": "Cover (illustration cluster crop)",
+      "w": 2376,
+      "h": 1422
+    },
+    "nunavik-packing-infographic/poster-en": {
+      "node": "",
+      "frame": "HTML render — design/nunavik-packing-infographic (not in Figma)",
+      "name": "Poster — English edition",
+      "w": 1300,
+      "h": 1950
+    },
+    "nunavik-packing-infographic/poster-ko": {
+      "node": "",
+      "frame": "HTML render — design/nunavik-packing-infographic (not in Figma)",
+      "name": "Poster — Korean edition",
+      "w": 1300,
+      "h": 1950
+    },
+    "nunavik-packing-infographic/detail-hero": {
+      "node": "",
+      "frame": "HTML render — design/nunavik-packing-infographic (not in Figma)",
+      "name": "Detail — title and layer card",
+      "w": 2376,
+      "h": 1080
+    },
+    "nunavik-packing-infographic/detail-bubbles": {
+      "node": "",
+      "frame": "HTML render — design/nunavik-packing-infographic (not in Figma)",
+      "name": "Detail — tip bubbles",
+      "w": 2376,
+      "h": 1080
+    },
+    "nunavik-packing-infographic/detail-checklist": {
+      "node": "",
+      "frame": "HTML render — design/nunavik-packing-infographic (not in Figma)",
+      "name": "Detail — checklist and wordmark",
+      "w": 2376,
+      "h": 1080
+    },
+    "nunavik-packing-infographic/detail-bubbles-ko": {
+      "node": "",
+      "frame": "HTML render — design/nunavik-packing-infographic (not in Figma)",
+      "name": "Detail — tip bubbles (Korean)",
+      "w": 2376,
+      "h": 1080
     }
   }
 }

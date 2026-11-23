@@ -64,7 +64,8 @@ function findImageRef(node) {
   return null
 }
 
-const entries = Object.entries(manifest.assets).filter(([key]) => !prefix || key.startsWith(prefix))
+// Assets with an empty `node` are not in Figma (rendered from code, committed to the repo) — skip them.
+const entries = Object.entries(manifest.assets).filter(([key, a]) => a.node && (!prefix || key.startsWith(prefix)))
 const todo = entries.filter(([key]) => force || !existsSync(join(outRoot, `${key}.png`)))
 console.log(`Manifest: ${entries.length} assets · to download: ${todo.length}`)
 if (todo.length === 0) process.exit(0)

@@ -20,6 +20,7 @@ import { coupleEnglishConversation } from './couple-english-conversation'
 import { welfarePolicy } from './welfare-policy'
 import { queenBeeSyndrome } from './queen-bee-syndrome'
 import { kuujjuaqBeaniePoster } from './kuujjuaq-beanie-poster'
+import { nunavikPackingInfographic } from './nunavik-packing-infographic'
 import { coupleCounselingChannelArt } from './couple-counseling-channel-art'
 import { productAdMotion } from './product-ad-motion'
 import { starCactusFairies } from './star-cactus-fairies'
@@ -41,6 +42,7 @@ export const projects: Project[] = [
   welfarePolicy,
   queenBeeSyndrome,
   kuujjuaqBeaniePoster,
+  nunavikPackingInfographic, // authored in code, not in Figma — see the project file
   coupleCounselingChannelArt,
   productAdMotion,
   // ── Detail pages that exist in Figma without a home card ──────────────
