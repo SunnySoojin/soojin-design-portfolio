@@ -30,6 +30,15 @@ if (!mapPath) {
 const force = flags.includes('--force')
 const urls = JSON.parse(readFileSync(resolve(mapPath), 'utf8'))
 
+function imageFormat(buf) {
+  const hex = buf.subarray(0, 12).toString('hex')
+  if (hex.startsWith('89504e470d0a1a0a')) return 'png'
+  if (hex.startsWith('ffd8ff')) return 'jpeg'
+  if (hex.startsWith('474946383')) return 'gif'
+  if (hex.startsWith('52494646') && hex.slice(16, 24) === '57454250') return 'webp'
+  return null
+}
+
 const byNode = new Map(Object.entries(manifest.assets).map(([key, a]) => [a.node, key]))
 let ok = 0
 const failed = []
@@ -50,14 +59,17 @@ for (const [node, url] of Object.entries(urls)) {
     const res = await fetch(url)
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const buf = Buffer.from(await res.arrayBuffer())
-    if (buf.length < 100 || buf.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') {
-      // not a PNG (expired URL returns HTML) — keep going but flag it
-      throw new Error(`not a PNG (${buf.length} bytes)`)
+    // The connector serves the *original* upload under a .png URL, so the bytes may be
+    // PNG, JPEG, GIF or WebP. Accept any real image (an expired URL returns HTML) and
+    // save it untouched — the site loads it by content, not by extension.
+    const format = imageFormat(buf)
+    if (buf.length < 100 || !format) {
+      throw new Error(`not an image (${buf.length} bytes)`)
     }
     mkdirSync(dirname(dest), { recursive: true })
     writeFileSync(dest, buf)
     ok++
-    console.log(`✔ ${key}  ${(buf.length / 1024).toFixed(0)} KB`)
+    console.log(`✔ ${key}  ${(buf.length / 1024).toFixed(0)} KB  ${format}`)
   } catch (e) {
     failed.push(`${key} (${node}): ${e.message}`)
   }
